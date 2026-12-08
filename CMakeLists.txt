@@ -3,7 +3,7 @@
 cmake_minimum_required(VERSION 3.25)
 
 # Set your project name. This will be the name of your SKSE .dll file.
-project(PluginLoaderTest VERSION 0.0.6 LANGUAGES CXX)
+project(PluginLoaderTest VERSION 0.0.7 LANGUAGES CXX)
 
 # #
 # YOU DO NOT NEED TO EDIT ANYTHING BELOW HERE
