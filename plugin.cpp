@@ -9,20 +9,18 @@ namespace {
             return;
         }
 
-        // Full plugins: .esm / .esp
-        for (auto* file : dataHandler->files) {
-            SKSE::log::info("[full]  {}", file->fileName);
-            console->Print("[full] %s", file->fileName);
-        }
+        int full_index = 0;
+        int light_index = 1000;
 
-        // Light plugins: .esl and ESL-flagged .esp
-        const auto lightCount = dataHandler->GetLoadedLightModCount();
         for (auto* file : dataHandler->files) {
-            if (file->IsLight()) {
-                continue;  // already listed in the light section
-            }
-            SKSE::log::info("[full]  {}", file->fileName);
-            console->Print("[full] %s", file->fileName);
+            const bool light = file->IsLight();
+            const int mod_index = light ? light_index++ : full_index++;
+            const char* kind = light ? "light" : "full";
+            //SKSE::log::info("[{}] {} (id {})", kind, file->fileName, mod_index);
+            SKSE::log::info("{};;-1;;{};;0;;0", file->fileName, mod_index);
+            //console->Print("[%s] %s (id %d)", kind, file->fileName, mod_index);
+            console->Print("%s;;-1;;%d;;0;;0", file->fileName, mod_index);
+
         }
     }
 }
