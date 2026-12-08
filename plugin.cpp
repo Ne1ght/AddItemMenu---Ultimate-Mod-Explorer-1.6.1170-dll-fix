@@ -11,6 +11,7 @@ namespace {
 
         int full_index = 0;
         int light_index = 1000;
+        std::string str = "";
 
         for (auto* file : dataHandler->files) {
             const bool light = file->IsLight();
@@ -20,8 +21,10 @@ namespace {
             SKSE::log::info("{};;-1;;{};;0;;0", file->fileName, mod_index);
             //console->Print("[%s] %s (id %d)", kind, file->fileName, mod_index);
             console->Print("%s;;-1;;%d;;0;;0", file->fileName, mod_index);
-
+            str += std::string(file->fileName) + ";;-1;;" + std::to_string(mod_index) + ";;0;;0";
         }
+        console->Print("%s", str.c_str());
+
     }
 }
 
